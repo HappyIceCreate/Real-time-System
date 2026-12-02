@@ -1,0 +1,14 @@
+/.vs/
+/.vscode/
+out/
+build*/
+/ЛАБЫ/
+/ЛЕКЦИИ/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+*.user
+*.exe
+*.obj
+*.pdb
+*.ilk

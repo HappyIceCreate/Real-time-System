@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(lab01 LANGUAGES CXX)
+find_package(Threads REQUIRED)
+add_executable(lab01_warmup warmup.cpp)
+add_executable(lab01_factorial factorial.cpp)
+add_executable(lab01_threads threads.cpp)
+target_link_libraries(lab01_threads PRIVATE Threads::Threads)
