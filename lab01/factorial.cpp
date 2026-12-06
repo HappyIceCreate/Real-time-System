@@ -1,13 +1,14 @@
-#include <ctime>
-#include <iostream>
 #include "factorial.hpp"
+#include <time.h>
+#include <iomanip>
+#include <iostream>
 
 int main()
 {
-    std::clock_t start = std::clock();
-    long long sum = factorial_work();
-    double ms = 1000.0 * (std::clock() - start) / CLOCKS_PER_SEC;
-    std::cout << "10! = " << sum / 10000000 << '\n';
-    std::cout << "Attempts: 10000000\nChecksum: " << sum << '\n';
-    std::cout << "Elapsed: " << ms << " ms\n";
+    clock_t start = clock();
+    const int value = repeat_factorial();
+    clock_t end = clock();
+    double seconds = static_cast<double>(end - start) / CLOCKS_PER_SEC;
+    std::cout << "10! = " << value << ", repetitions = " << repetitions << '\n';
+    std::cout << std::fixed << std::setprecision(3) << "clock: " << seconds << " s\n";
 }

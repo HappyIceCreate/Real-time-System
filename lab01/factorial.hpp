@@ -1,17 +1,20 @@
 #pragma once
 
-// A volatile read keeps the calculation inside the measured loop.
-inline long long factorial_work()
+constexpr int repetitions = 10'000'000;
+
+inline int repeat_factorial()
 {
     volatile int number = 10;
-    long long sum = 0;
-    for (int attempt = 0; attempt < 10000000; ++attempt) {
-        int n = number;
-        int factorial = 1;
-        for (int i = 2; i <= n; ++i) {
-            factorial *= i;
+    volatile int result = 0;
+    for (int repeat = 0; repeat < repetitions; ++repeat)
+    {
+        const int n = number;
+        int value = 1;
+        for (int k = 2; k <= n; ++k)
+        {
+            value *= k;
         }
-        sum += factorial;
+        result = value;
     }
-    return sum;
+    return result;
 }
