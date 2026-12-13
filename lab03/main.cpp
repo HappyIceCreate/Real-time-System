@@ -9,7 +9,7 @@
 void coin_sharing(const char* name, int& pocket, int& companion, int& coins,
                   std::mutex& mutex, bool first, bool verbose, int reserved)
 {
-    for (;;) {
+    while (true) {
         {
             const std::lock_guard lock(mutex);
             if (coins <= reserved)
